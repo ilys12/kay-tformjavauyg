@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kayıt Formu Doğrulama</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Kendi CSS dosyamız -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <div class="form-card mx-auto">
+      <div class="text-center mb-4">
+        <h3 class="fw-bold text-dark">Kullanıcı Kayıt Formu</h3>
+        <p class="text-muted small">Lütfen bilgilerinizi kurallara uygun şekilde doldurun.</p>
+      </div>
+
+      <form id="kayitFormu" novalidate>
+        <!-- Ad -->
+        <div class="mb-3">
+          <label for="ad" class="form-label fw-semibold">Ad</label>
+          <input type="text" class="form-control" id="ad" placeholder="Örn: Ahmet" />
+          <div class="invalid-feedback" id="adHata"></div>
+        </div>
+
+        <!-- Soyad -->
+        <div class="mb-3">
+          <label for="soyad" class="form-label fw-semibold">Soyad</label>
+          <input type="text" class="form-control" id="soyad" placeholder="Örn: Yılmaz" />
+          <div class="invalid-feedback" id="soyadHata"></div>
+        </div>
+
+        <!-- T.C. Kimlik No -->
+        <div class="mb-3">
+          <label for="tc" class="form-label fw-semibold">T.C. Kimlik No</label>
+          <input type="text" class="form-control" id="tc" placeholder="11 haneli T.C. Kimlik No" maxlength="11" inputmode="numeric" />
+          <div class="invalid-feedback" id="tcHata"></div>
+          <div class="form-text text-muted small">11 haneli olmalı, 0 ile başlamamalı ve çift sayı ile bitmelidir.</div>
+        </div>
+
+        <!-- Doğum Tarihi -->
+        <div class="mb-4">
+          <label for="dogumTarihi" class="form-label fw-semibold">Doğum Tarihi</label>
+          <input type="date" class="form-control" id="dogumTarihi" />
+          <div class="invalid-feedback" id="dogumTarihiHata"></div>
+        </div>
+
+        <!-- Gönder Butonu -->
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+          Kaydı Tamamla
+        </button>
+      </form>
+
+      <!-- Başarı Mesajı -->
+      <div id="basariMesaji" class="alert alert-success mt-4 d-none" role="alert">
+        Tüm bilgiler doğrulandı ve kayıt başarıyla oluşturuldu!
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Dosyamız -->
+  <script src="script.js"></script>
+</body>
+</html>
